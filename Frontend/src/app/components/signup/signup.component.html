@@ -1,0 +1,66 @@
+<div class="signup-page">
+  <div class="signup-container">
+    <h1><i class="fas fa-user-plus me-2"></i> Sign Up</h1>
+
+    <div *ngIf="errorMessage" class="error-message">
+      <i class="fas fa-exclamation-circle me-1"></i> {{ errorMessage }}
+    </div>
+
+    <form (ngSubmit)="onSubmit()">
+      <input type="text" name="first_name" [(ngModel)]="firstName" required placeholder="First Name" />
+      <input type="text" name="last_name" [(ngModel)]="lastName" required placeholder="Last Name" />
+      <input type="email" name="email" [(ngModel)]="email" required placeholder="Email Address" />
+      <input type="text" name="username" [(ngModel)]="username" required placeholder="Username" />
+      
+      <!-- Password Field with Toggle Eye -->
+      <div class="password-wrapper">
+        <input 
+          [type]="showPassword ? 'text' : 'password'" 
+          name="password" 
+          [(ngModel)]="password" 
+          required 
+          placeholder="Password (min 6 characters)" 
+        />
+        <i 
+          class="fas toggle-eye" 
+          [class.fa-eye]="!showPassword" 
+          [class.fa-eye-slash]="showPassword" 
+          (click)="showPassword = !showPassword"
+          title="Toggle Password Visibility"
+        ></i>
+      </div>
+
+      <!-- Confirm Password Field with Toggle Eye -->
+      <div class="password-wrapper">
+        <input 
+          [type]="showConfirmPassword ? 'text' : 'password'" 
+          name="confirm_password" 
+          [(ngModel)]="confirmPassword" 
+          required 
+          placeholder="Confirm Password" 
+        />
+        <i 
+          class="fas toggle-eye" 
+          [class.fa-eye]="!showConfirmPassword" 
+          [class.fa-eye-slash]="showConfirmPassword" 
+          (click)="showConfirmPassword = !showConfirmPassword"
+          title="Toggle Password Visibility"
+        ></i>
+      </div>
+
+      <!-- Live Match Feedback -->
+      <div *ngIf="confirmPassword" class="password-match-hint" [class.matched]="password === confirmPassword" [class.unmatched]="password !== confirmPassword">
+        <span *ngIf="password === confirmPassword"><i class="fas fa-check-circle me-1"></i> Passwords match</span>
+        <span *ngIf="password !== confirmPassword"><i class="fas fa-times-circle me-1"></i> Passwords do not match</span>
+      </div>
+
+      <button type="submit" [disabled]="isLoading">
+        <span *ngIf="!isLoading">Register Account</span>
+        <span *ngIf="isLoading"><i class="fas fa-spinner fa-spin me-2"></i> Registering...</span>
+      </button>
+    </form>
+
+    <p>Already have an account? <a routerLink="/login">Login</a></p>
+    <p class="mt-2"><a routerLink="/" class="text-muted"><i class="fas fa-arrow-left me-1"></i> Back to Home</a></p>
+  </div>
+</div>

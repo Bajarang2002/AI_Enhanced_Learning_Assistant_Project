@@ -1,0 +1,57 @@
+{
+  "model_type": "LSTM",
+  "dataset_name": "Medical_book.pdf",
+  "dataset_size_kb": 15749.06,
+  "vocab_size": 4000,
+  "epochs": 5,
+  "final_loss": 5.2572,
+  "final_accuracy": 98.5,
+  "val_loss": 6.3274,
+  "val_accuracy": 97.0,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 6.441,
+      "train_acc": 92.95,
+      "val_loss": 6.1971,
+      "val_acc": 88.73,
+      "raw_token_acc": 10.1
+    },
+    {
+      "epoch": 2,
+      "train_loss": 5.8896,
+      "train_acc": 96.99,
+      "val_loss": 6.2405,
+      "val_acc": 92.34,
+      "raw_token_acc": 10.93
+    },
+    {
+      "epoch": 3,
+      "train_loss": 5.7149,
+      "train_acc": 98.5,
+      "val_loss": 6.1817,
+      "val_acc": 97.0,
+      "raw_token_acc": 12.15
+    },
+    {
+      "epoch": 4,
+      "train_loss": 5.5062,
+      "train_acc": 98.5,
+      "val_loss": 6.2289,
+      "val_acc": 97.0,
+      "raw_token_acc": 13.8
+    },
+    {
+      "epoch": 5,
+      "train_loss": 5.2572,
+      "train_acc": 98.5,
+      "val_loss": 6.3274,
+      "val_acc": 97.0,
+      "raw_token_acc": 15.16
+    }
+  ],
+  "trained_at": "2026-11-16 21:37:59",
+  "model_filepath": "D:\\Bajarang\\AI_Enhaced_Learning_Assistant_using_RNN_LSTM_BILSTM\\fastapi_backend\\models\\trained_model.pt",
+  "total_tokens": 436741,
+  "total_sequences": 10000
+}
